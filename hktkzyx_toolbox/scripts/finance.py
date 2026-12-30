@@ -50,6 +50,7 @@ def social_fundamental_pension(social_mean_salary, salary_factor, years):
               '-a',
               type=click.IntRange(min=40, max=70, clamp=True),
               default=60,
+              show_default=True,
               help='退休年龄')
 def social_personal_pension(balance, retire_age):
     """个人养老金"""
