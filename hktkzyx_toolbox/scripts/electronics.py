@@ -36,6 +36,7 @@ def is_led_power_voltage_enough(led: LED, voltages: List[float]):
               type=click.Choice(['r', 'g', 'b', 'w', 'o'],
                                 case_sensitive=False),
               default='o',
+              show_default=True,
               help=("LED 种类 'r': 红色, 'g': 绿色, 'b': 蓝色, "
                     "'w': 白色, 'o': 其它"))
 def led_divider_resistance_range(voltage, kind):
@@ -62,10 +63,11 @@ def led_divider_resistance_range(voltage, kind):
               type=click.Choice(['r', 'g', 'b', 'w', 'o'],
                                 case_sensitive=False),
               default='o',
+              show_default=True,
               help=("LED 种类 'r': 红色, 'g': 绿色, 'b': 蓝色, "
                     "'w': 白色, 'o': 其它"))
 def led_work_current_range(voltage, kind):
-    """LED 分压电阻范围"""
+    """LED 工作电流范围"""
     led = TYPICAL_LED_RED if kind == 'r' else TYPICAL_LED
     if is_led_power_voltage_enough(led, voltage):
         (lower_bound,
@@ -88,12 +90,13 @@ def led_work_current_range(voltage, kind):
               type=click.FloatRange(min=0, clamp=True),
               required=True,
               prompt='电流(mA)',
-              help='电流(V)')
+              help='电流(mA)')
 @click.option('--kind',
               '-k',
               type=click.Choice(['r', 'g', 'b', 'w', 'o'],
                                 case_sensitive=False),
               default='o',
+              show_default=True,
               help=("LED 种类 'r': 红色, 'g': 绿色, 'b': 蓝色, "
                     "'w': 白色, 'o': 其它"))
 def led_divider_resistance(voltage, current, kind):
@@ -146,6 +149,7 @@ def is_led_work_current_in_range(led: LED, voltage: float, current: float):
               type=click.Choice(['r', 'g', 'b', 'w', 'o'],
                                 case_sensitive=False),
               default='o',
+              show_default=True,
               help=("LED 种类 'r': 红色, 'g': 绿色, 'b': 蓝色, "
                     "'w': 白色, 'o': 其它"))
 def led_work_current(voltage, resistance, kind):
@@ -171,11 +175,13 @@ def led_work_current(voltage, resistance, kind):
               type=click.Choice(
                   ['E3', 'E6', 'E12', 'E24', 'E48', 'E96', 'E192']),
               default='E24',
+              show_default=True,
               help='标准电阻系列')
 @click.option('--mode',
               '-m',
               type=click.Choice(['nearest', 'floor', 'ceil']),
               default='nearest',
+              show_default=True,
               help='近似模式')
 def standard_resistance(resistance, series, mode):
     """查询标准电阻
